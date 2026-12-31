@@ -6,29 +6,38 @@ A simple group chat written in Go. Clients send messages to the server over plai
 
 Run these from the project root.
 
-1. Start NATS and the server:
+1. Stop anything left over from an earlier run:
    ```
-   docker compose up -d --build
+   docker compose down
    ```
-2. Check that both are healthy:
+2. Start NATS and wait until it is healthy:
+   ```
+   docker compose up -d --wait nats
+   ```
+3. Build the app image and start the server:
+   ```
+   docker compose up -d --build --wait server
+   ```
+   This builds the `chatapp` image, which holds both the server and the client, so run it again after any Go code change.
+4. Check that both are healthy:
    ```
    docker compose ps
    ```
-3. Start a client in one terminal:
+5. Start a client in one terminal:
    ```
    docker compose run --rm client alice
    ```
-4. Start a second client in another terminal:
+6. Start a second client in another terminal:
    ```
    docker compose run --rm client bob
    ```
-5. Type a message and press Enter. It shows up in both terminals. Type `/quit` to leave.
-6. Stop everything:
+7. Type a message and press Enter. It shows up in both terminals. Type `/quit` to leave.
+8. Stop everything:
    ```
    docker compose down
    ```
 
-To start the pieces one at a time, run `docker compose up -d nats`, then `docker compose up -d server`, then the client command. See [docker/README.md](docker/README.md) for details.
+Steps 2 and 3 can also be done in one go with `docker compose up -d --build`. The client is not started by `up`, because each client runs in its own terminal with its own name.
 
 ## Run without Docker
 
