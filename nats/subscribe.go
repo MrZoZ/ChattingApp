@@ -23,7 +23,7 @@ func onMessage(received *nats.Msg, handle func(models.Message)) {
 }
 
 func SubscribeMessages(connection *nats.Conn, handle func(models.Message)) error {
-	_, err := connection.Subscribe(messagesSubject, func(received *nats.Msg) {
+	_, err := connection.Subscribe(messagesSubject, func(received *nats.Msg) { // the raw JSON bytes
 		onMessage(received, handle)
 	})
 	return err
